@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07131f" />
+  <meta name="description" content="Ishak Seddiki — chemical and process engineer. Process simulation, multiphysics modeling, Bayesian optimization and scientific machine learning for refining, hydrogen, CO₂ utilization, corrosion and energy storage." />
+  <title>Ishak Seddiki — Chemical &amp; Process Engineering</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="on-film">
+  <a class="skip-link" href="#about">Skip the film</a>
+
+  <header class="bar" id="top">
+    <a class="bar-mark" href="#film" aria-label="Ishak Seddiki, back to top">Ishak Seddiki</a>
+    <span class="bar-role">Chemical &amp; Process Engineering</span>
+    <nav class="bar-links" aria-label="Quick links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/docs/Ishak-Seddiki-CV.pdf" target="_blank" rel="noopener">CV&nbsp;↗</a>
+    </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-button-lines" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-button-label">Index</span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu-inner">
+      <div class="menu-col">
+        <span class="label">Film</span>
+        <a href="#film" data-scene-link="0"><em>01</em> Noise</a>
+        <a href="#film" data-scene-link="1"><em>02</em> Core</a>
+      </div>
+      <div class="menu-col">
+        <span class="label">Page</span>
+        <a href="#about">About</a>
+        <a href="#work">Index of plates</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#colophon">How this page is made</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="menu-col menu-col--plates">
+        <span class="label">Plates</span>
+        <div id="menuPlates"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= FILM ================= -->
+    <section class="film" id="film" aria-label="Introduction in two scenes: methane and its catalyst" data-scene="0">
+      <div class="film-stage">
+        <canvas id="filmCanvas" aria-hidden="true"></canvas>
+        <div class="film-shade" aria-hidden="true"></div>
+
+        <div class="film-copy">
+          <article class="scene is-active" data-scene="0">
+            <p class="scene-kicker"><span>01</span> Noise</p>
+            <h1 class="scene-title">Ishak Seddiki</h1>
+            <p class="scene-lead">Chemical and process engineer. Every project starts as noise: molecules in a feed, scattered measurements, an open question. My work is to find the order inside.</p>
+            <p class="scene-note">Blida, Algeria · Process simulation · Multiphysics modeling · Bayesian optimization</p>
+          </article>
+
+          <article class="scene" data-scene="1">
+            <p class="scene-kicker"><span>02</span> Core</p>
+            <h2 class="scene-title">Find the <em>core</em>.</h2>
+            <p class="scene-lead">On a nickel catalyst, methane splits: hydrogen leaves, carbon stays. In every system I look for that core mechanism, in its thermodynamics, kinetics and transport, then let data sharpen it where physics runs out.</p>
+            <ul class="scene-list">
+              <li><span>Aspen HYSYS · Aspen Plus · DWSIM</span><span>Process simulation</span></li>
+              <li><span>COMSOL Multiphysics</span><span>Kinetics, transport, electrochemistry</span></li>
+              <li><span>Python · BoTorch · ML</span><span>Bayesian optimization</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="film-hud" aria-hidden="true">
+          <div class="hud" data-hud="0"><b>Fig. 01 &middot; Feed</b><span>CH&#8324;(g), natural-gas methane</span><span>Tetrahedral &middot; C&ndash;H 1.09&nbsp;&Aring;</span></div>
+          <div class="hud" data-hud="1"><b>Fig. 02 &middot; Reaction</b><span>CH&#8324; &rarr; C(s) + 2&nbsp;H&#8322;</span><span>&Delta;H&deg;&#8322;&#8329;&#8328; = +74.9&nbsp;kJ/mol &middot; Ni, 500&ndash;700&nbsp;&deg;C</span></div>
+        </div>
+
+        <ol class="rail" aria-label="Film scenes">
+          <li><a class="rail-item is-active" href="#film" aria-current="step"><em>01</em><span>Noise</span></a></li>
+          <li><a class="rail-item" href="#film"><em>02</em><span>Core</span></a></li>
+        </ol>
+
+        <div class="film-foot">
+          <div class="legend" aria-hidden="true">
+            <span><i class="dot dot-c"></i>Carbon</span>
+            <span><i class="dot dot-h"></i>Hydrogen</span>
+            <span><i class="dot dot-ni"></i>Nickel catalyst</span>
+            <span class="legend-hint">Move the cursor to move the light</span>
+          </div>
+          <div class="scroll-cue"><span>Scroll</span><i aria-hidden="true"></i></div>
+        </div>
+        <div class="film-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section paper" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 1 — About</span>
+          <h2 id="about-title" class="sec-title">Engineer by training.<br /><em>Model builder by instinct.</em></h2>
+        </header>
+
+        <div class="about-grid">
+          <figure class="about-figure reveal">
+            <img src="assets/img/portrait.webp" alt="Portrait of Ishak Seddiki" width="633" height="580" />
+            <figcaption><span>Fig. 0</span> Ishak Seddiki, Blida, Algeria.</figcaption>
+          </figure>
+
+          <div class="about-copy reveal">
+            <p class="lead">I’m a chemical R&amp;D and process engineer with a Master’s in Process Engineering (Petroleum Refining). I combine process simulation with computational engineering to build sustainable, high-performance solutions.</p>
+            <p>I model refinery and chemical processes in Aspen HYSYS, Aspen Plus, DWSIM and COMSOL Multiphysics, and I use machine learning, deep learning and Bayesian optimization to make engineering decisions from data. My work spans refining, hydrogen production, CO₂ utilization, corrosion control and energy storage, and two Sonatrach internships keep it tied to how plants actually run.</p>
+
+            <dl class="stats">
+              <div><dt>Case studies</dt><dd>14</dd></div>
+              <div><dt>Project demos</dt><dd>12</dd></div>
+              <div><dt>Sonatrach internships</dt><dd>02</dd></div>
+              <div><dt>Certifications</dt><dd>12</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section paper" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 2 — Selected work</span>
+          <h2 id="work-title" class="sec-title">Fourteen plates of <em>engineering</em>.</h2>
+          <p class="sec-intro">Each plate summarises one project. Open a plate for the full case study: method, model configuration, results, validation limits and next steps.</p>
+        </header>
+
+        <div class="index-head">
+          <span class="label">Index of plates</span>
+          <div class="filters" role="group" aria-label="Filter plates by domain">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="process" aria-pressed="false">Process simulation</button>
+            <button class="filter" type="button" data-filter="multiphysics" aria-pressed="false">Multiphysics</button>
+            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; optimization</button>
+            <button class="filter" type="button" data-filter="materials" aria-pressed="false">Materials</button>
+          </div>
+        </div>
+        <ol class="plate-index" id="plateIndex"></ol>
+
+        <div class="plates" id="plates"></div>
+      </div>
+    </section>
+
+    <!-- ================= CAPABILITIES ================= -->
+    <section class="section paper" id="capabilities" aria-labelledby="cap-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 3 — Capabilities</span>
+          <h2 id="cap-title" class="sec-title">Physics, data and <em>delivery</em>.</h2>
+        </header>
+        <div class="cap-grid">
+          <article class="cap reveal">
+            <span class="cap-no">I.</span>
+            <h3>Process simulation &amp; design</h3>
+            <ul>
+              <li>Aspen HYSYS, Aspen Plus, DWSIM</li>
+              <li>PIPESIM, OLGA, AutoCAD Plant 3D</li>
+              <li>Mass and energy balances</li>
+              <li>Reactor and equipment modeling</li>
+              <li>PFD &amp; P&amp;ID, process optimization</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <span class="cap-no">II.</span>
+            <h3>Multiphysics &amp; numerical modeling</h3>
+            <ul>
+              <li>COMSOL Multiphysics</li>
+              <li>Reaction kinetics, heat &amp; mass transfer</li>
+              <li>Fluid and porous-media flow</li>
+              <li>Electrochemical kinetics, Nernst–Planck</li>
+              <li>Adsorption–desorption, catalyst deactivation</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <span class="cap-no">III.</span>
+            <h3>AI, data &amp; optimization</h3>
+            <ul>
+              <li>Python, machine &amp; deep learning</li>
+              <li>Bayesian &amp; multi-objective BO (BoTorch)</li>
+              <li>Gaussian-process surrogates, Pareto fronts</li>
+              <li>Active learning, DOE/RSM</li>
+              <li>Data cleaning &amp; feature engineering</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <span class="cap-no">IV.</span>
+            <h3>Domain knowledge</h3>
+            <ul>
+              <li>Gas processing &amp; petroleum refining</li>
+              <li>Hydrogen production &amp; syngas</li>
+              <li>CO₂ utilization &amp; carbon materials</li>
+              <li>CO₂ corrosion &amp; corrosion inhibition</li>
+              <li>Thermal energy storage &amp; decarbonization</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section paper" id="experience" aria-labelledby="xp-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 4 — Experience &amp; education</span>
+          <h2 id="xp-title" class="sec-title">From the plant floor <em>to the model</em>.</h2>
+          <p class="sec-intro">Two internships with Sonatrach put me inside a gas-treatment plant and a petroleum laboratory, working with real equipment, real samples and real operating data. Five years of process engineering at the University of Boumerdes, ending in a Master’s in petroleum refining, gave me the theory behind them. Together they shape how I work: every simulation I build starts from how a plant actually runs.</p>
+        </header>
+        <ol class="xp">
+          <li class="reveal">
+            <span class="xp-date">Mar 2026 — Apr 2026</span>
+            <div class="xp-body">
+              <h3>Process Engineering Intern</h3>
+              <p class="xp-org">Sonatrach, Gas Treatment Division · Oued Noumer, Ghardaïa</p>
+              <ul>
+                <li>Supported engineers and operators in gas-treatment operations by reviewing operating data, process monitoring and Reid Vapor Pressure (RVP) optimization tasks.</li>
+                <li>Field exposure to separation systems, heat exchangers, compressors, pumps, process control, utilities and safe industrial operations.</li>
+                <li>Worked with multidisciplinary teams under site procedures, with daily operational reporting.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="xp-date">Dec 2024 — Jan 2025</span>
+            <div class="xp-body">
+              <h3>Operations Intern, Laboratory of Analyses</h3>
+              <p class="xp-org">Sonatrach Transport · In Amenas, Illizi</p>
+              <ul>
+                <li>Laboratory analysis and quality control of petroleum and hydrocarbon products.</li>
+                <li>Sampling, testing and analysis of oil and gas products to industry standards.</li>
+                <li>Recorded operational and transport data, supported logistics evaluation and wrote technical reports on laboratory results.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="xp-date">2022 — 2024</span>
+            <div class="xp-body">
+              <h3>Master of Process Engineering, Petroleum Refining</h3>
+              <p class="xp-org">Faculty of Hydrocarbons and Chemistry, University of Boumerdes</p>
+              <p>Gas treatment, process modeling, petroleum refining, industrial thermodynamics, process equipment, oil and gas analysis, process safety.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="xp-date">2019 — 2022</span>
+            <div class="xp-body">
+              <h3>Bachelor of Process Engineering</h3>
+              <p class="xp-org">University of Boumerdes</p>
+              <p>Water treatment, heat transfer, thermodynamics, distillation, chemical kinetics, organic chemistry, process simulation.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section class="section paper" id="certifications" aria-labelledby="cert-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 5 — Certifications</span>
+          <h2 id="cert-title" class="sec-title">Always <em>learning</em>.</h2>
+        </header>
+        <ol class="certs">
+          <li class="reveal"><span class="cert-org">UNIDO &amp; AIM Global</span><span class="cert-name">Root Cause Analysis (RCA) and Corrective and Preventive Action (CAPA), Quality Management Tool</span><span class="cert-year">2026</span></li>
+          <li class="reveal"><span class="cert-org">United Nations University (UNU-IAS)</span><span class="cert-name">Net Zero 101: What, Why and How</span><span class="cert-year">2026</span></li>
+          <li class="reveal"><span class="cert-org">Kaggle</span><span class="cert-name">Intermediate Machine Learning · Machine Learning Explainability</span><span class="cert-year">2026</span></li>
+          <li class="reveal"><span class="cert-org">Microsoft Learn</span><span class="cert-name">Get Started with Generative AI and Agents in Azure</span><span class="cert-year">2026</span></li>
+          <li class="reveal"><span class="cert-org">IBM SkillsBuild</span><span class="cert-name">AI Fundamentals · Enterprise Design Thinking Practitioner · Fundamentals of Sustainability and Technology</span><span class="cert-year">2026</span></li>
+          <li class="reveal"><span class="cert-org">HP LIFE (HP Foundation)</span><span class="cert-name">Critical Thinking in the AI Era · Strategic Planning in the AI Age</span><span class="cert-year">2026</span></li>
+          <li class="reveal"><span class="cert-org">The Open University (OpenLearn)</span><span class="cert-name">Sustainable Chemistry · Climate Change and Renewable Energy</span><span class="cert-year">2026</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= COLOPHON ================= -->
+    <section class="section colophon" id="colophon" aria-labelledby="colophon-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 6 — Colophon</span>
+          <h2 id="colophon-title" class="sec-title">How this page is <em>made</em>.</h2>
+          <p class="sec-intro">Hand-written HTML, CSS and WebGL, with no framework, no libraries and no build step. The opening film follows catalytic methane decomposition, the subject of two of my projects: methane molecules drifting at random (noise), then a 79-atom nickel catalyst that splits them, releasing hydrogen and keeping the carbon (core). These numbers are read live from the page.</p>
+        </header>
+        <dl class="live">
+          <div><dt>Frame rate on this device</dt><dd><span id="liveFps">—</span><small>fps</small></dd></div>
+          <div><dt>Atoms simulated</dt><dd><span id="liveAtoms">—</span></dd></div>
+          <div><dt>Bonds in the film’s last frame</dt><dd><span id="liveBonds">—</span></dd></div>
+          <div><dt>Transferred so far</dt><dd><span id="liveBytes">—</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section paper contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="label">§ 7 — Contact</span>
+          <h2 id="contact-title" class="sec-title contact-title">Let’s make complex engineering problems <em>modelable</em>.</h2>
+        </header>
+        <div class="contact-grid">
+          <p>Available for R&amp;D work, process simulation, multiphysics modeling, Bayesian optimization and technical collaboration.</p>
+          <div class="contact-lines">
+            <div class="contact-email">
+              <a href="mailto:seddikiishak298@gmail.com">seddikiishak298@gmail.com</a>
+              <button class="copy" type="button" data-copy="seddikiishak298@gmail.com">Copy</button>
+            </div>
+            <a href="https://www.linkedin.com/in/ishak-seddiki-920243305/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="assets/docs/Ishak-Seddiki-CV.pdf" target="_blank" rel="noopener">Curriculum vitae ↗</a>
+            <a href="tel:+213697475496">+213 697 475 496</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© 2026 Ishak Seddiki</span>
+      <span>Process · Multiphysics · Optimization</span>
+      <a href="#film">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="case" id="caseDialog" aria-labelledby="caseTitle">
+    <button class="case-close" type="button" id="caseClose" aria-label="Close case study">Close <span aria-hidden="true">×</span></button>
+    <div class="case-content" id="caseContent"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="film.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

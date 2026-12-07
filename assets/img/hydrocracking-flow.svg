@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Inter, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c9e6e3"/>
+    </marker>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e0a458"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d2e"/>
+      <stop offset="1" stop-color="#07131f"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#c9e6e3" stroke-width="3">
+    <!-- feed -->
+    <path d="M90 600 H230" marker-end="url(#a)"/>
+    <!-- pump to heater -->
+    <path d="M310 600 H400" marker-end="url(#a)"/>
+    <!-- heater to reactor top -->
+    <path d="M520 600 H570 V230 H640" marker-end="url(#a)"/>
+    <!-- reactor 1 bottom to reactor 2 top -->
+    <path d="M700 760 V820 H800 V230 H850" marker-end="url(#a)"/>
+    <!-- reactor 2 bottom to HP separator -->
+    <path d="M910 760 V820 H1010 V560 H1050" marker-end="url(#a)"/>
+    <!-- HP separator liquid to fractionator -->
+    <path d="M1110 720 V800 H1250 V640 H1290" marker-end="url(#a)"/>
+    <!-- products -->
+    <path d="M1390 300 H1520" marker-end="url(#a)"/>
+    <path d="M1390 420 H1520" marker-end="url(#a)"/>
+    <path d="M1390 540 H1520" marker-end="url(#a)"/>
+    <path d="M1390 700 H1520" marker-end="url(#a)"/>
+  </g>
+
+  <!-- hydrogen loop -->
+  <g fill="none" stroke="#e0a458" stroke-width="3" stroke-dasharray="10 8">
+    <path d="M1110 430 V130 H930" marker-end="url(#h)"/>
+    <path d="M850 130 H460 V560" marker-end="url(#h)"/>
+    <path d="M230 130 H360" marker-end="url(#h)"/>
+  </g>
+
+  <!-- equipment -->
+  <g stroke="#e8edf0" stroke-width="3" fill="#0f2537">
+    <circle cx="270" cy="600" r="40"/>
+    <path d="M400 540 H520 V660 H400 Z"/>
+    <path d="M430 650 l15 -25 15 25 15 -25 15 25 15 -25 15 25" fill="none" stroke="#e0a458"/>
+    <rect x="640" y="230" width="120" height="530" rx="60"/>
+    <rect x="850" y="230" width="120" height="530" rx="60"/>
+    <rect x="1050" y="430" width="120" height="290" rx="50"/>
+    <rect x="1290" y="230" width="100" height="560" rx="50"/>
+    <circle cx="890" cy="130" r="40"/>
+  </g>
+  <!-- catalyst beds -->
+  <g fill="#14706c" fill-opacity=".55" stroke="#2ab3aa" stroke-width="2">
+    <rect x="652" y="320" width="96" height="110"/>
+    <rect x="652" y="470" width="96" height="110"/>
+    <rect x="652" y="620" width="96" height="90"/>
+    <rect x="862" y="320" width="96" height="110"/>
+    <rect x="862" y="470" width="96" height="110"/>
+    <rect x="862" y="620" width="96" height="90"/>
+  </g>
+  <g stroke="#e8edf0" stroke-opacity=".35" stroke-width="2">
+    <path d="M1300 330 H1380 M1300 380 H1380 M1300 430 H1380 M1300 480 H1380 M1300 530 H1380 M1300 580 H1380 M1300 630 H1380 M1300 680 H1380 M1300 730 H1380"/>
+  </g>
+  <path d="M870 145 L890 110 L910 145" fill="none" stroke="#e0a458" stroke-width="3"/>
+
+  <!-- labels -->
+  <g fill="#e8edf0" font-size="24" font-weight="500" text-anchor="middle">
+    <text x="270" y="680">Feed pump</text>
+    <text x="460" y="700">Fired heater</text>
+    <text x="700" y="210">Reactor 1</text>
+    <text x="910" y="210">Reactor 2</text>
+    <text x="1110" y="410">HP separator</text>
+    <text x="1340" y="210">Fractionator</text>
+    <text x="890" y="70">Recycle H₂ compressor</text>
+  </g>
+  <g fill="#9fb3c2" font-size="21" font-family="JetBrains Mono, Consolas, monospace">
+    <text x="90" y="580">VGO feed</text>
+    <text x="230" y="115" fill="#e0a458">Make-up H₂</text>
+    <text x="1405" y="306" dy="-14">Naphtha</text>
+    <text x="1405" y="426" dy="-14">Kerosene</text>
+    <text x="1405" y="546" dy="-14">Diesel</text>
+    <text x="1405" y="706" dy="-14">UCO</text>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="20" fill="#2ab3aa">
+    <text x="90" y="900">DECISION VARIABLES</text>
+    <text x="90" y="935" fill="#c9e6e3">T · P · H₂/oil · LHSV · recycle ratio</text>
+    <text x="900" y="900">OBJECTIVES</text>
+    <text x="900" y="935" fill="#c9e6e3">↑ conversion · ↑ middle distillates · ↓ H₂ use</text>
+  </g>
+</svg>
