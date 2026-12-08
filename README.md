@@ -7,10 +7,6 @@ A redesigned copy of the portfolio in `../port`. The original folder is not chan
   02 Core: a 79-atom fcc nickel catalyst splits methane; hydrogen leaves as H₂ and carbon stays.
   Rendered as ball-and-stick with shaded cylinder bonds and true sphere depth, with a scientific
   caption for each scene (bond length, reaction, ΔH°). The cursor moves the light.
-- **Glass folders in Work:** each of the 14 projects is a frosted-glass folder (ported to plain
-  JS/CSS from the "Glass Folder Cards" React component, `folders.css`). The back panel holds the
-  project picture; opening the folder fans out three files: the demo or visual, the key results
-  and the case study. The ··· key opens a menu (case study, demo, copy link).
 - **Rewritten sections:** a new Experience introduction ("From the plant floor to the model")
   and four capability groups in one row.
 - **Professional palette:** navy ink, teal accent and warm off-white paper; the portrait is in colour.
@@ -29,8 +25,7 @@ A redesigned copy of the portfolio in `../port`. The original folder is not chan
 - `styles.css`: all styling
 - `film.js`: the WebGL chemistry film (no libraries)
 - `data.js`: the 12 case studies (same content as the original site)
-- `app.js`: glass folders, filters, menu, case-study window
-- `folders.css`: glass-folder styles
+- `app.js`: plates, filters, menu, case-study window
 - `assets/`: images, videos, CV (copied from the original)
 
 ## View it
