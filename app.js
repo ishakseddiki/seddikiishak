@@ -47,62 +47,217 @@
     if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuButton.focus(); }
   });
 
-  /* ---------------- Plates ---------------- */
-  const indexEl = document.getElementById('plateIndex');
-  const platesEl = document.getElementById('plates');
+  /* ---------------- Work: one glass folder per project ---------------- */
+  const grid = document.getElementById('folders');
   const menuPlates = document.getElementById('menuPlates');
 
-  indexEl.innerHTML = projects.map(p => `
-    <li data-category="${p.filters.join(' ')}">
-      <a href="#${plateId(p)}">
-        <span class="ix-no">${p.number}</span>
-        <span class="ix-title">${p.title}</span>
-        <span class="ix-domain">${p.filters.map(f => DOMAIN[f]).join(' · ')}</span>
-        <span class="ix-demo">${p.video ? 'Demo' : ''}</span>
-      </a>
-    </li>`).join('');
+  const SHORT = {
+    refinery: 'Petroleum Refinery', zeolite: 'Zeolite Synthesis AI', exchanger: 'Heat Exchanger CFD',
+    solubility: 'Solubility ML', vcm: 'VCM Production', corrosion: 'CO₂ Corrosion',
+    oil: 'Oil Degradation', distillation: 'Vapour-Pressure AI', hda: 'HDA Membrane Reactor',
+    'methane-co2-carbon': 'Methane–CO₂ to Syngas', 'co2-battery': 'CO₂ Battery',
+    solarinc: 'Solarinc Digital Twin', 'h2-mobo': 'H₂ from Methane', hydrocracking: 'Hydrocracking AI'
+  };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const strip = s => String(s).replace(/<[^>]*>/g, '');
 
+  // folder outline, in the stage's own 340 x 272 units
+  const FRONT_H = 198;
+  const BACK_PATH = 'M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z';
+  const FRONT_PATH = `M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 ${FRONT_H - 22}A22 22 0 0 1 318 ${FRONT_H}L22 ${FRONT_H}A22 22 0 0 1 0 ${FRONT_H - 22}Z`;
+
+  // a stable small jitter per file, so each stack looks hand-placed but never changes
+  function jitter(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+
+  function filesFor(p) {
+    const files = [];
+    // back of the stack: the picture, so its colour shows above the glass
+    if (p.video) files.push({ art: p.poster || p.image, name: 'Demo recording', meta: 'MP4', play: true });
+    else files.push({ art: p.caseImage || p.image, name: 'Project visual', meta: 'Figure' });
+    files.push({
+      name: 'Key results', meta: `${p.metrics.length} values`,
+      body: p.metrics.slice(0, 3).map(([v, l]) => `<span class="gf-row"><b>${esc(strip(v))}</b><span>${esc(strip(l))}</span></span>`).join('')
+    });
+    files.push({
+      name: 'Case study', meta: 'Full write-up',
+      body: `<p>${esc(strip(p.subtitle))}</p><span class="gf-cta">Read the case study →</span>`
+    });
+    return files;
+  }
+
+  function folderHTML(p, i) {
+    const short = SHORT[p.id] || p.title;
+    const domains = p.filters.map(f => DOMAIN[f]);
+    const files = filesFor(p);
+    const sheets = files.map((f, v) => {
+      const slot = files.length <= 1 ? 0 : (v / (files.length - 1)) * 2 - 1;
+      const r = jitter(hash(p.id + f.name));
+      const style = `--gf-slot:${slot};--gf-depth:${files.length - 1 - v};--gf-jx:${((r() - 0.5) * 10).toFixed(2)}px;--gf-jr:${((r() - 0.5) * 3.2).toFixed(2)}deg;z-index:${v + 1}`;
+      const inner = f.art
+        ? `<img class="gf-sheet-art" src="${f.art}" alt="" loading="lazy" draggable="false" />${f.play ? '<span class="gf-play" aria-hidden="true">▶</span>' : ''}`
+        : `<span class="gf-sheet-body" aria-hidden="true">${f.body}</span>`;
+      return `<div role="listitem" class="gf-sheet-slot">
+        <button type="button" class="gf-sheet${f.art ? ' gf-sheet--art' : ''}" style="${style}" data-open="${p.id}"${f.play ? ' data-play="1"' : ''} aria-label="${esc(f.name)}: ${esc(p.title)}">
+          ${inner}
+          <span class="gf-sheet-head"><span class="gf-sheet-name">${esc(f.name)}</span><span class="gf-sheet-meta">${esc(f.meta)}</span></span>
+        </button></div>`;
+    }).join('');
+    const backContain = /\.svg$/.test(p.image) ? ' gf-art--contain' : '';
+    return `
+    <article class="gf-cell" id="${plateId(p)}" data-category="${p.filters.join(' ')}" data-index="${i}">
+      <div class="gf-root">
+        <div class="gf-stage">
+          <div class="gf-tilt">
+            <div class="gf-shadow" aria-hidden="true"></div>
+            <div class="gf-back" style="clip-path:path('${BACK_PATH}')" aria-hidden="true">
+              <img class="gf-art${backContain}" src="${p.image}" alt="" loading="lazy" draggable="false" />
+              <div class="gf-back-sheen"></div>
+            </div>
+            <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true"><path d="${BACK_PATH}" /></svg>
+            <div class="gf-front" style="clip-path:path('${FRONT_PATH}')">
+              <div class="gf-tint" aria-hidden="true"></div>
+              <div class="gf-spec" aria-hidden="true"></div>
+              <svg class="gf-rim gf-front-rim" viewBox="0 0 340 ${FRONT_H}" aria-hidden="true">
+                <defs><linearGradient id="gf-rim-${i}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.95" />
+                  <stop offset="0.35" stop-color="#fff" stop-opacity="0.35" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0.12" />
+                </linearGradient></defs>
+                <path d="${FRONT_PATH}" stroke="url(#gf-rim-${i})" />
+              </svg>
+              <button type="button" class="gf-hit" aria-expanded="false" aria-label="Open ${esc(short)}, ${files.length} files"></button>
+              <div class="gf-label">
+                <span class="gf-title">${esc(short)}</span>
+                <span class="gf-meta">${plateNo(p)} · ${esc(domains[0])}</span>
+              </div>
+            </div>
+            <div class="gf-files" role="list" aria-label="${esc(short)} files" inert>${sheets}</div>
+            <button type="button" class="gf-key" aria-label="More options for ${esc(short)}" aria-haspopup="menu" aria-expanded="false" aria-controls="gf-menu-${i}">
+              <svg class="gf-glyph" viewBox="0 0 30 12" aria-hidden="true"><rect x="1" y="1.5" width="8" height="9" rx="3.4" /><rect x="11" y="1.5" width="8" height="9" rx="3.4" /><rect x="21" y="1.5" width="8" height="9" rx="3.4" /></svg>
+            </button>
+            <div class="gf-menu" id="gf-menu-${i}" role="menu" aria-label="${esc(short)} options">
+              <button type="button" role="menuitem" class="gf-menu-item" data-act="toggle" disabled>Open folder</button>
+              <button type="button" role="menuitem" class="gf-menu-item" data-open="${p.id}" disabled>Read the case study</button>
+              ${p.video ? `<button type="button" role="menuitem" class="gf-menu-item" data-open="${p.id}" data-play="1" disabled>Play the demo</button>` : ''}
+              <button type="button" role="menuitem" class="gf-menu-item" data-act="copy" disabled>Copy link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gf-caption">
+        <span class="label">${plateNo(p)} · ${domains.join(' · ')}</span>
+        <h3><button type="button" data-open="${p.id}">${esc(p.title)}</button></h3>
+      </div>
+    </article>`;
+  }
+
+  grid.innerHTML = projects.map(folderHTML).join('');
   menuPlates.innerHTML = projects.map(p =>
     `<a href="#${plateId(p)}"><em>${p.number}</em> ${p.title}</a>`).join('');
 
-  platesEl.innerHTML = projects.map((p, i) => {
-    const media = p.video
-      ? `<div class="plate-media has-video" data-video="${p.video}" data-fit="${p.videoFit || 'cover'}">
-           <img src="${p.poster || p.image}" alt="${p.title}: demo poster" loading="lazy" />
-           <button class="play" type="button" aria-label="Play demo: ${p.title}"><span aria-hidden="true">▶</span> Play demo</button>
-         </div>`
-      : `<div class="plate-media"><img src="${p.image}" alt="${p.title}: project visual" loading="lazy" /></div>`;
-    return `
-    <article class="plate reveal${i % 2 ? ' plate--flip' : ''}" id="${plateId(p)}" data-category="${p.filters.join(' ')}" aria-labelledby="${plateId(p)}-title">
-      <div class="plate-side">
-        <span class="plate-no">${plateNo(p)}</span>
-        <span class="plate-domain">${p.filters.map(f => DOMAIN[f]).join(' · ')}</span>
-        <ul class="plate-tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-      </div>
-      <figure class="plate-figure">
-        ${media}
-        <figcaption><span>Fig. ${Number(p.number)}</span> ${p.video ? 'Demo recording' : 'Project visual'}, ${p.tags[0]}.</figcaption>
-      </figure>
-      <div class="plate-text">
-        <h3 id="${plateId(p)}-title">${p.title}</h3>
-        <p class="plate-sub">${p.subtitle}</p>
-        <dl class="plate-metrics">
-          ${p.metrics.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}
-        </dl>
-        <button class="plate-open" type="button" data-open="${p.id}">Read the full case study <span aria-hidden="true">→</span></button>
-      </div>
-    </article>`;
-  }).join('');
+  const roots = [...grid.querySelectorAll('.gf-root')];
+  const rootOf = el => el.closest('.gf-root');
 
-  // inline video: swap the poster for a real player only when asked
-  platesEl.addEventListener('click', e => {
-    const btn = e.target.closest('.play');
-    if (!btn) return;
-    const box = btn.closest('.plate-media');
-    const poster = box.querySelector('img').getAttribute('src');
-    box.innerHTML = `<video controls autoplay playsinline preload="auto" poster="${poster}"${box.dataset.fit === 'contain' ? ' class="is-contain"' : ''}><source src="${box.dataset.video}" type="video/mp4"></video>`;
-    box.classList.add('is-playing');
-    box.querySelector('video').focus();
+  // size: the stage is drawn at 340 px and scaled to the cell
+  const sizer = new ResizeObserver(entries => entries.forEach(e => {
+    e.target.style.setProperty('--gf-k', (e.contentRect.width / 340).toFixed(4));
+  }));
+  roots.forEach(r => sizer.observe(r));
+
+  // entrance: assemble the first time a folder is on screen, staggered along the row
+  const enter = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    enter.unobserve(e.target);
+    const col = Number(e.target.closest('.gf-cell').dataset.index) % 3;
+    setTimeout(() => e.target.setAttribute('data-entered', ''), col * 140);
+  }), { threshold: 0.25 });
+  roots.forEach(r => enter.observe(r));
+
+  // light and parallax follow the cursor, without re-rendering anything
+  roots.forEach(el => {
+    let raf = 0, px = 0, py = 0;
+    const write = () => { raf = 0; el.style.setProperty('--gf-px', px.toFixed(3)); el.style.setProperty('--gf-py', py.toFixed(3)); };
+    el.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width) * 2 - 1;
+      py = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(write);
+    });
+    el.addEventListener('pointerleave', () => { px = 0; py = 0; if (!raf) raf = requestAnimationFrame(write); });
+  });
+
+  // open / close: one folder open at a time
+  function setFolder(root, open) {
+    root.toggleAttribute('data-open', open);
+    root.querySelector('.gf-files').toggleAttribute('inert', !open);
+    const hit = root.querySelector('.gf-hit');
+    hit.setAttribute('aria-expanded', String(open));
+    hit.setAttribute('aria-label', hit.getAttribute('aria-label').replace(/^(Open|Close)/, open ? 'Close' : 'Open'));
+    root.querySelector('[data-act="toggle"]').textContent = open ? 'Close folder' : 'Open folder';
+    if (open) roots.forEach(r => { if (r !== root && r.hasAttribute('data-open')) setFolder(r, false); });
+  }
+  function setMenuOf(root, open) {
+    const m = root.querySelector('.gf-menu');
+    m.toggleAttribute('data-open', open);
+    root.querySelector('.gf-key').setAttribute('aria-expanded', String(open));
+    m.querySelectorAll('.gf-menu-item').forEach(b => { b.disabled = !open; b.tabIndex = -1; });
+    if (open) {
+      roots.forEach(r => { if (r !== root) setMenuOf(r, false); });
+      m.querySelector('.gf-menu-item').focus();
+    }
+  }
+  const openMenuRoot = () => roots.find(r => r.querySelector('.gf-menu[data-open]'));
+
+  grid.addEventListener('click', e => {
+    const root = rootOf(e.target);
+    if (!root) return;
+    if (e.target.closest('.gf-hit')) { setMenuOf(root, false); setFolder(root, !root.hasAttribute('data-open')); return; }
+    if (e.target.closest('.gf-key')) { setMenuOf(root, !root.querySelector('.gf-menu').hasAttribute('data-open')); return; }
+    const item = e.target.closest('.gf-menu-item');
+    if (item) {
+      setMenuOf(root, false);
+      root.querySelector('.gf-key').focus();
+      if (item.dataset.act === 'toggle') setFolder(root, !root.hasAttribute('data-open'));
+      if (item.dataset.act === 'copy') {
+        const url = location.href.split('#')[0] + '#' + root.closest('.gf-cell').id;
+        navigator.clipboard?.writeText(url).then(() => { item.textContent = 'Link copied'; setTimeout(() => { item.textContent = 'Copy link'; }, 1600); }, () => {});
+      }
+    }
+  });
+  grid.addEventListener('keydown', e => {
+    const m = e.target.closest('.gf-menu');
+    if (!m) return;
+    const items = [...m.querySelectorAll('.gf-menu-item')];
+    const at = items.indexOf(document.activeElement);
+    const go = i => { e.preventDefault(); items[(i + items.length) % items.length].focus(); };
+    if (e.key === 'ArrowDown') go(at + 1);
+    else if (e.key === 'ArrowUp') go(at - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(items.length - 1);
+    else if (e.key === 'Tab') setMenuOf(rootOf(m), false);
+  });
+  // Escape, or a press anywhere else, closes whatever is open
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || dialog.open) return;
+    const mr = openMenuRoot();
+    if (mr) { setMenuOf(mr, false); mr.querySelector('.gf-key').focus(); return; }
+    const or = roots.find(r => r.hasAttribute('data-open'));
+    if (or) { setFolder(or, false); or.querySelector('.gf-hit').focus(); }
+  });
+  document.addEventListener('pointerdown', e => {
+    const mr = openMenuRoot();
+    if (mr && !mr.querySelector('.gf-menu').contains(e.target) && !mr.querySelector('.gf-key').contains(e.target)) setMenuOf(mr, false);
+    roots.forEach(r => { if (r.hasAttribute('data-open') && !r.contains(e.target) && !dialog.contains(e.target)) setFolder(r, false); });
   });
 
   /* ---------------- Filters ---------------- */
@@ -115,7 +270,7 @@
       b.setAttribute('aria-pressed', String(on));
     });
     const match = el => f === 'all' || el.dataset.category.split(' ').includes(f);
-    [...indexEl.children, ...platesEl.children].forEach(el => el.classList.toggle('is-hidden', !match(el)));
+    [...grid.children].forEach(el => el.classList.toggle('is-hidden', !match(el)));
   }));
 
   /* ---------------- Case study dialog ---------------- */
@@ -204,6 +359,7 @@
     if (opener) {
       dialog.querySelectorAll('video').forEach(v => v.pause());
       openCase(opener.dataset.open);
+      if (opener.dataset.play) dialog.querySelector('.case-media video')?.play().catch(() => {});
     }
   });
 

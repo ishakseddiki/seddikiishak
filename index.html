@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="folders.css" />
 </head>
 <body class="on-film">
   <a class="skip-link" href="#about">Skip the film</a>
@@ -138,13 +139,13 @@
       <div class="wrap">
         <header class="sec-head">
           <span class="label">§ 2 — Selected work</span>
-          <h2 id="work-title" class="sec-title">Fourteen plates of <em>engineering</em>.</h2>
-          <p class="sec-intro">Each plate summarises one project. Open a plate for the full case study: method, model configuration, results, validation limits and next steps.</p>
+          <h2 id="work-title" class="sec-title">Fourteen projects, <em>one folder each</em>.</h2>
+          <p class="sec-intro">Each folder holds one project: the demo recording or project visual, the key results, and the full case study with method, model configuration, validation limits and next steps. Open a folder, then pick a file.</p>
         </header>
 
         <div class="index-head">
-          <span class="label">Index of plates</span>
-          <div class="filters" role="group" aria-label="Filter plates by domain">
+          <span class="label">Filter by domain</span>
+          <div class="filters" role="group" aria-label="Filter projects by domain">
             <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" type="button" data-filter="process" aria-pressed="false">Process simulation</button>
             <button class="filter" type="button" data-filter="multiphysics" aria-pressed="false">Multiphysics</button>
@@ -152,9 +153,8 @@
             <button class="filter" type="button" data-filter="materials" aria-pressed="false">Materials</button>
           </div>
         </div>
-        <ol class="plate-index" id="plateIndex"></ol>
-
-        <div class="plates" id="plates"></div>
+        <div class="gf-grid" id="folders"></div>
+        <p class="gf-hint">Hover to lean the glass · Click to open · ··· for more</p>
       </div>
     </section>
 
